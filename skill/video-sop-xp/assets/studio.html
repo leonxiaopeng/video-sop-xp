@@ -374,7 +374,7 @@ function renderDocuments() {
       $('#insp-title').textContent = b.textContent;
       const box = $('#insp'); box.innerHTML = '';
       const pad = el('div', 'pad');
-      pad.appendChild(input(d.editable ? '内容（保存到工程）' : '原始输入（只读）', d.text,
+      pad.appendChild(input(d.editable ? '内容（保存到工程）' : '自动总览 / 原始输入（只读）', d.text,
         v => { d.text = v; }, {tag:'textarea', readonly:!d.editable}));
       pad.querySelector('textarea').style.minHeight = '55vh'; box.appendChild(pad);
     }; host.appendChild(b);

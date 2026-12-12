@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { writeOverview } from './overview.mjs';
 // 按 SRT 和段落表生成脚本骨架：镜头 ID、时间、vo 原文、空字段。
 // 故意把长句拆开、标「未对点」，交给总控补画面与动作。
 // 用法：node scripts/draft.mjs --project <根> --segments seg.json [--max-sec 6] [--apply]
@@ -232,6 +233,7 @@ function main() {
       try { fs.mkdirSync(path.join(root, rel), { recursive: true }); } catch {}
     }
   }
+  writeOverview(root);
   console.log(csi(32, `\n✓ 已写 03_视觉设计/脚本.json（${shots.length} 镜）`));
   console.log('  下一步：补 scene/onscreen/action/transition/assets，再跑 review.mjs');
 }

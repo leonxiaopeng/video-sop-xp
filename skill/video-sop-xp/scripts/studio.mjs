@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { writeOverview } from './overview.mjs';
 // 本地工作台：只读文件 → 浏览器里看/改 → 保存回 03_视觉设计/脚本.json 与 04_素材/索引.json。
 // 用法：node scripts/studio.mjs --project <项目根> [--port 7787] [--open]
 //
@@ -52,9 +53,9 @@ function thumbFor(root, a) {
   return data;
 }
 
-const DOCS = ['02_配音/逐字稿.md', '03_视觉设计/大纲.md', '03_视觉设计/用户建议.md'];
+const DOCS = ['03_视觉设计/导演说明.md', '03_视觉设计/制作交接.md', '02_配音/逐字稿.md', '03_视觉设计/大纲.md', '03_视觉设计/用户建议.md'];
 function documents(root) {
-  const names = [...DOCS];
+  const names = ['03_视觉设计/分镜与素材总览.md', ...DOCS];
   const dir = path.join(root, 'work/input/audio');
   if (fs.existsSync(dir)) for (const name of fs.readdirSync(dir)) {
     if (/\.(srt|txt|md)$/i.test(name)) names.push(`work/input/audio/${name}`);
@@ -377,6 +378,7 @@ export function saveState(root, body) {
 
   for (const d of docEdits) atomicWrite(inside(root, d.file), d.text);
   atomicWrite(path.join(root, '03_视觉设计', '脚本.json'), JSON.stringify(script, null, 2) + '\n');
+  writeOverview(root);
   return buildState(root);
 }
 
@@ -465,7 +467,7 @@ export function startServer(root, { port = 7787 } = {}) {
         } finally { fs.closeSync(fd); fs.rmSync(tmp, { force: true }); }
         const p = planRegistration(root, {});
         applyRegistration(root, { plan: p.plan, index: p.index });
-        return json(res, 200, { ok: true, state: buildState(root) });
+        return json(res, 200, { ok: true, state: (writeOverview(root), buildState(root)) });
       }
       if (url.pathname === '/api/save') {
         const body = await readBody(req);
@@ -476,7 +478,7 @@ export function startServer(root, { port = 7787 } = {}) {
         checkRevision(root, req.headers['x-revision']);
         const { adopted } = adoptExternal(root);
         const rec = reconcileIndex(root);
-        return json(res, 200, { ok: true, adopted, promoted: rec.promoted, state: buildState(root) });
+        return json(res, 200, { ok: true, adopted, promoted: rec.promoted, state: (writeOverview(root), buildState(root)) });
       }
       if (url.pathname === '/api/scan') {
         checkRevision(root, req.headers['x-revision']);
@@ -484,7 +486,7 @@ export function startServer(root, { port = 7787 } = {}) {
         const r = applyRegistration(root, { plan: p.plan, index: p.index });
         adoptExternal(root);
         reconcileIndex(root);
-        return json(res, 200, { ok: true, added: r.added, moved: r.moved, state: buildState(root) });
+        return json(res, 200, { ok: true, added: r.added, moved: r.moved, state: (writeOverview(root), buildState(root)) });
       }
       return json(res, 404, { error: 'not found' });
     } catch (e) {

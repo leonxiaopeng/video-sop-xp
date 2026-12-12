@@ -15,6 +15,12 @@ test('suggestions persist, stale pages cannot overwrite AI edits, input stays re
   const root = fixture();
   try {
     const state = buildState(root);
+    assert.ok(state.documents.find(d => d.file === '03_视觉设计/导演说明.md')?.text.includes('观众'));
+    const handoff = '03_视觉设计/制作交接.md';
+    const updated = saveState(root, { revision: state.revision, documents:[{file:handoff,text:'只交接导演意图；S01 待确认'}] });
+    assert.equal(updated.documents.find(d=>d.file===handoff).text, '只交接导演意图；S01 待确认');
+    state.revision = updated.revision;
+
     const file = '03_视觉设计/用户建议.md';
     const saved = saveState(root, { revision: state.revision, documents:[{file,text:'S01：增加产品截图'}] });
     assert.equal(fs.readFileSync(path.join(root,file),'utf8'), 'S01：增加产品截图');
@@ -49,4 +55,20 @@ test('HTTP imports SRT and media, rejects overwriting originals, serves built-in
     const forbidden = await fetch(base+'/api/scan',{method:'POST'});
     assert.equal(forbidden.status,403);
   } finally { await new Promise(resolve=>server.close(resolve)); fs.rmSync(root,{recursive:true,force:true}); }
+});
+
+test('standard project entry is created and reinitialization preserves user work', () => {
+  const root = fixture();
+  try {
+    assert.ok(fs.existsSync(path.join(root,'项目入口.md')));
+    assert.ok(fs.existsSync(path.join(root,'03_视觉设计/参考工程')));
+    assert.ok(fs.existsSync(path.join(root,'03_视觉设计/用户建议.md')));
+    const file = path.join(root,'项目入口.md');
+    fs.writeFileSync(file,'用户自己的工程入口');
+    const script = path.join(root,'03_视觉设计/脚本.json');
+    const before = fs.readFileSync(script,'utf8');
+    execFileSync(process.execPath,[new URL('./init.mjs',import.meta.url).pathname,'--project',root]);
+    assert.equal(fs.readFileSync(file,'utf8'),'用户自己的工程入口');
+    assert.equal(fs.readFileSync(script,'utf8'),before);
+  } finally { fs.rmSync(root,{recursive:true,force:true}); }
 });

@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { writeOverview } from './overview.mjs';
 // Create the project skeleton: directories plus empty templates.
 // Never overwrites existing files.
 // Usage: node scripts/init.mjs --project <root> [--title "Title"] [--vertical|--horizontal]
@@ -14,7 +15,7 @@ const TEMPLATE_DIR = path.join(SKILL_DIR, 'assets', 'templates');
 const DIRS = [
   'work/input/audio', 'work/input/images', 'work/input/video',
   '02_配音',
-  '03_视觉设计/分段',
+  '03_视觉设计/分段', '03_视觉设计/参考工程',
   '04_素材/公共/图片', '04_素材/公共/视频', '04_素材/公共/音频',
   '05_制作工程/公共', '05_制作工程/总装',
   '09_历史归档',
@@ -66,6 +67,8 @@ function main() {
     created++;
   };
 
+  writeIfAbsent('项目入口.md', readTemplate('project-entry.template.md'));
+  writeIfAbsent('03_视觉设计/用户建议.md', '# 用户建议\n\n保存全片补充；逐镜建议可写在镜头备注中。\n');
   writeIfAbsent('04_素材/索引.json', JSON.stringify({ ...INDEX_TEMPLATE, assets: [] }, null, 2) + '\n');
 
   const script = JSON.parse(JSON.stringify(SCRIPT_TEMPLATE));
@@ -74,18 +77,13 @@ function main() {
   if (args.vertical) { script.project.width = 1080; script.project.height = 1920; }
   writeIfAbsent('03_视觉设计/脚本.json', JSON.stringify(script, null, 2) + '\n');
   writeIfAbsent('03_视觉设计/大纲.md', readTemplate('outline.template.md'));
+  writeIfAbsent('03_视觉设计/导演说明.md', readTemplate('director.template.md'));
   writeIfAbsent('02_配音/逐字稿.md', readTemplate('transcript.template.md'));
 
+  if (!exists(path.join(root, '03_视觉设计/分镜与素材总览.md'))) writeOverview(root);
   console.log(csi(32, `✓ skeleton ready (created ${created}, kept ${skipped})`));
-  console.log(`
-Next:
-  1. Drop narration audio + matching SRT into work/input/audio/, images/screen recordings into images/ and video/
-  2. node $SKILL/scripts/assets.mjs --project ${root}                     # preview
-  3. node $SKILL/scripts/assets.mjs --project ${root} --apply --assign work/input/归段.json
-  4. node $SKILL/scripts/srt.mjs    --project ${root}                     # SRT health check
-  5. Fill 03_视觉设计/大纲.md → gate 1
-  6. node $SKILL/scripts/draft.mjs  --project ${root} --segments seg.json --apply
-  7. Fill 03_视觉设计/脚本.json → node $SKILL/scripts/review.mjs --project ${root} → gate 2`);
+  console.log('下一步：登记素材、核对字幕，填写导演说明与首版脚本，再运行 studio.mjs 打开审改页面。');
+  console.log('后续对话从 项目入口.md 接续；初始化不会覆盖已有文件。');
 }
 
 if (isMain(import.meta.url)) main();

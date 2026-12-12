@@ -1,6 +1,6 @@
 # 脚本.json 完整示例（虚构内容，只示范结构）
 
-一镜一条，`shots` 按 `from` 排序。字段含义见 `SKILL.md` §5.3。
+一镜一条，`shots` 按 `from` 排序。字段含义见 [script-schema.md](script-schema.md)。
 
 ```json
 {

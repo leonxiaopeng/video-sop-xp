@@ -84,3 +84,15 @@ are generated from it. Never hand-edit generated files.
 | Shot length | 1–4 s | Over 4 s is a risk, over 8 s is an error |
 | On-screen reading speed | Under 6 characters/second | Over 6 |
 | Segment count | 4–8 for a one-minute video | One giant segment |
+
+## Director intent within the existing schema
+
+Read [director-playbook.md](director-playbook.md) when filling these fields. Global direction lives in `导演说明.md`; do not create another timeline there.
+
+- `scene`: describe the focal subject, framing and visible state.
+- `action`: describe the trigger, main change, response and reading window, without frame/easing parameters. A word anchor is a proposed cue until measured.
+- `transition`: explain how attention and persistent objects pass to the next view.
+- `note`: preserve user suggestions; optionally label purpose, evidence/constraints and the concrete question to review.
+- `sound` and `project.bgm`: describe desired function and source type only; entries do not assert that sound files exist or have been generated.
+
+These are authoring conventions, not new JSON fields or automatic creative-quality validation.

@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { writeOverview } from './overview.mjs';
 // 校验脚本并生成审阅页（单文件 HTML）+ 只读 CSV。
 // 用法：node scripts/review.mjs --project <项目根> [--force] [--no-thumbs]
 
@@ -537,6 +538,7 @@ function main() {
     for (const e of result.errors) console.error(`[${e.code}] ${e.msg}`);
     process.exit(1);
   }
+  writeOverview(projectRoot);
   const outDir = path.join(projectRoot, '03_视觉设计');
   const htmlPath = path.join(outDir, '审阅.html');
   const csvPath = path.join(outDir, '审阅.csv');
