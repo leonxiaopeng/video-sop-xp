@@ -1,0 +1,16 @@
+{
+  "name": "video-sop-xp",
+  "owner": { "name": "leonxiaopeng" },
+  "metadata": {
+    "description": "讲解视频脚本工作流：音频 + SRT + 素材 → 可审阅的逐镜脚本 + 本地工作台"
+  },
+  "plugins": [
+    {
+      "name": "video-sop-xp",
+      "source": "./skill/video-sop-xp",
+      "description": "把口播音频 + SRT + 原始素材变成可逐镜审阅的讲解视频脚本，并开本地工作台边看边改。不写动画实现，不渲染成片。",
+      "category": "productivity",
+      "tags": ["video", "storyboard", "script", "workbench"]
+    }
+  ]
+}

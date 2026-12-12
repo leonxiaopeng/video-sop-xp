@@ -1,0 +1,20 @@
+{
+  "name": "video-sop-xp",
+  "description": "把口播音频 + SRT + 原始素材变成可逐镜审阅的讲解视频脚本，并开本地工作台边看边改。",
+  "author": {
+    "name": "leonxiaopeng",
+    "url": "https://github.com/leonxiaopeng"
+  },
+  "homepage": "https://github.com/leonxiaopeng/video-sop-xp",
+  "repository": "https://github.com/leonxiaopeng/video-sop-xp",
+  "keywords": [
+    "video",
+    "storyboard",
+    "script",
+    "video-sop"
+  ],
+  "skills": [
+    "./"
+  ],
+  "license": "Apache-2.0"
+}
